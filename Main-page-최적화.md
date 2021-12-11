@@ -11,7 +11,7 @@ Main 페이지에는 둘 이상의 slick instance가 많이 존재하는데, 드
 이로 인해 한 slick instance의 변화로 인해 다른 instance가 영향받는 문제를 해결했습니다.
 
 ## slider 드래그 시, item들이 re-rendering 되는 문제
-다른 slick instance가 불필요한 re-rendering되는 문제는 해결했지만, 드래그할 때마다 slick의 children인 item들이 re-rendering 되는 문제가 있었습니다.
+다른 slick instance가 불필요한 re-rendering되는 문제는 해결했지만, 드래그할 때마다 slick의 children인 item들이 re-rendering 되는 문제가 있었습니다.  
 ~~이를 해결하기위해 Slick component를 React.memo HOC로 감싸줬고, 그 결과 slick의 item들이 더이상 드래그에 따라 re-rendering되지 않았습니다.~~  
 해당 문제의 원인은 Slider component 내부에 있는 `handleOnItemClick` 핸들러와 dragging state였습니다.
 ```js
